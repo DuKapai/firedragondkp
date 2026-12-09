@@ -12,6 +12,10 @@ function fixture(t) {
     "index.html": "<h1>Website</h1>",
     "css/style.css": "body { color: red; }",
     "media/HeadSkin/player.png": "image fixture",
+    "arena-war/index.html": "<meta http-equiv=\"refresh\" content=\"0;url=/#season-3\">",
+    "arena-war/season-3/index.html": "<meta http-equiv=\"refresh\" content=\"0;url=/#season-3\">",
+    "arena-war/dang-ky/index.html": "<meta http-equiv=\"refresh\" content=\"0;url=/#arena-registration\">",
+    "arena-war/huong-dan/index.html": "<h1>Arena War guide</h1>",
     "scripts/arenawar-runtime-config.js": "window.ARENA_SUPABASE_RUNTIME_CONFIG = {};",
     "scripts/arenawar-config.js": "window.ARENA_SUPABASE_CONFIG = {};",
     "scripts/arenawar.js": "console.log('arena');",
@@ -46,7 +50,8 @@ test("publishes browser assets unchanged without publishing private or build fil
   const output = path.join(root, "_site");
   for (const [name, content] of Object.entries(files)) {
     if (name === "index.html" || name.startsWith("css/") ||
-        name.startsWith("media/") || name.startsWith("scripts/arenawar")) {
+        name.startsWith("media/") || name.startsWith("arena-war/") ||
+        name.startsWith("scripts/arenawar")) {
       assert.equal(fs.readFileSync(path.join(output, name), "utf8"), content);
     } else {
       assert.equal(fs.existsSync(path.join(output, name)), false, name);

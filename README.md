@@ -15,7 +15,7 @@ Test it out: https://fqqd.github.io/MCServer-Web-Template/index.html
 
 - Server adress copy button
 - Modern design
-- Discord server embed
+- Community information section
 - Team member cards
 - Bedrock and Java IP cards
 - Navbar
@@ -39,6 +39,22 @@ DNS stays in the existing PikaMC panel; no nameserver or registrar transfer
 is needed. Cloudflare Pages was evaluated, but its apex-domain setup requires
 the DNS zone in the same Cloudflare account as the Pages project. GitHub Pages
 works with the DNS-record access already available for this domain.
+
+### Arena War links
+
+The Arena War short links are published with the static site:
+
+- `https://firedragondkp.asia/arena-war/` — current Arena War season
+- `https://firedragondkp.asia/arena-war/season-3/` — Season 3
+- `https://firedragondkp.asia/arena-war/dang-ky/` — Season 3 team selection and registration
+- `https://firedragondkp.asia/arena-war/huong-dan/` — beginner-friendly participation guide
+
+The first three paths redirect to the relevant section of the single-page site.
+The registration link opens the Season 3 team cards; participants choose a
+team before opening its registration form. Direct hash navigation activates
+the Arena War page and the requested season. The guide is a standalone page
+with links to the event. Update the `arena-war/` pages and the
+static build allowlist together when adding or changing public links.
 
 ### One-time domain setup
 
@@ -171,7 +187,7 @@ on public.arena_registrations to anon, authenticated;
 
 To check registrations in every status and show the appropriate message, create
 this RPC in Supabase. It returns only the matching team name and registration
-status (not the registrant's phone number or Discord name). Because it accepts
+status (not the registrant's private contact details). Because it accepts
 a public username lookup, visitors can check whether a guessed Minecraft name
 is registered, which team it chose, and whether it is pending/approved/rejected.
 
@@ -221,7 +237,7 @@ whether it is awaiting review, approved, or rejected, and does not insert
 another row.
 
 The Season 3 team cards open a registration dialog for the selected team. The
-form requires a Minecraft username, Discord username, and contact phone number;
+form requires a Minecraft username and contact phone number;
 the user must also select a team by opening the form from a team card. The
 phone field accepts a 10-digit Vietnamese number starting with `0` or an
 international number in `+` country-code format. Valid numbers are normalized
@@ -240,15 +256,6 @@ done in Supabase.
 To edit this website, simply fork the repository and edit "index.html" and
 "css/style.css".
 Reading through the code should be enough to understand what you are able to edit.
-
-#### How do I make the Discord Embed work?
-
--  Go to Discord Server Settings
-- "Widget"
-- Enable Server Widget
-- Select an Invite Channel (e.g. the main chat)
-- Manually copy ONLY THE LINK ("https://discord.com/widget?id=[SERVER-ID]&theme=dark")
-- Replace the imgur link in the Discord Section with the Discord Widget link
 
 #### Where can I host this website?
 
@@ -295,6 +302,6 @@ You can use and edit the website as much as you want, as long as the "Made by FQ
 ## Lastly...
 If you have any further question or want to help and contribute, the best ways to do this are
 - Creating an [issue report](https://github.com/FQQD/MCServer-Web-Template/issues)
-- Joining [my discord](https://dc.fqqd.de) and asking for help
+- Asking for help by creating an issue report
 
 Here's a cookie for reading this far: 🍪

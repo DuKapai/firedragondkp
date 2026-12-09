@@ -7,6 +7,7 @@ const sources = [
   "index.html",
   "css",
   "media",
+  "arena-war",
   "scripts/arenawar-runtime-config.js",
   "scripts/arenawar-config.js",
   "scripts/arenawar.js",

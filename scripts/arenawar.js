@@ -50,10 +50,6 @@
         vi: 'Vui lòng nhập tên Minecraft.',
         en: 'Please enter your Minecraft username.'
       },
-      arena_required_discord: {
-        vi: 'Vui lòng nhập tên người dùng Discord.',
-        en: 'Please enter your Discord username.'
-      },
       arena_required_phone: {
         vi: 'Vui lòng nhập số điện thoại liên hệ.',
         en: 'Please enter a contact phone number.'
@@ -329,7 +325,6 @@
   form.addEventListener('input', (event) => {
     const fieldForMessage = {
       arena_required_minecraft: 'arenaMinecraftUsername',
-      arena_required_discord: 'arenaDiscordUsername',
       arena_required_phone: 'arenaPhoneNumber'
     }[feedbackState?.key];
 
@@ -345,7 +340,7 @@
     const formData = new FormData(form);
     const registration = {
       minecraft_username: String(formData.get('minecraft_username')).trim(),
-      discord_username: String(formData.get('discord_username')).trim(),
+      discord_username: '',
       phone_number: String(formData.get('phone_number')).trim(),
       team_id: Number(formData.get('team_id')),
       status: 'PENDING'
@@ -354,11 +349,9 @@
     const selectedTeam = [...teamsByCode.values()].find((team) => team.id === registration.team_id);
     const requiredField = !registration.minecraft_username
       ? { input: document.getElementById('arenaMinecraftUsername'), message: 'arena_required_minecraft' }
-      : !registration.discord_username
-        ? { input: document.getElementById('arenaDiscordUsername'), message: 'arena_required_discord' }
-        : !registration.phone_number
-          ? { input: document.getElementById('arenaPhoneNumber'), message: 'arena_required_phone' }
-          : null;
+      : !registration.phone_number
+        ? { input: document.getElementById('arenaPhoneNumber'), message: 'arena_required_phone' }
+        : null;
 
     if (requiredField) {
       setFeedback(requiredField.message);
