@@ -23,6 +23,100 @@ Test it out: https://fqqd.github.io/MCServer-Web-Template/index.html
 - Simple Configuration
 - Hover animations
 
+## Production hosting: Cloudflare Pages
+
+The canonical website is **https://firedragondkp.asia/**. The production source
+is the root `index.html`, `css/`, `media/`, and the three Arena War browser
+scripts, not `angular-app/`.
+
+The intended deployment flow is:
+
+```text
+git push origin main -> Cloudflare Pages Git integration -> firedragondkp.asia
+```
+
+### One-time project setup
+
+1. In Cloudflare **Workers & Pages**, choose **Create application**, then
+   **Continue to Pages** and **Import an existing Git repository**. Use Git
+   integration, not Direct Upload.
+2. Authorize the Cloudflare GitHub app for `DuKapai/firedragondkp` and use:
+
+   | Setting | Value |
+   | --- | --- |
+   | Project name | `firedragondkp` (or an available name; also update `wrangler.jsonc`) |
+   | Production branch | `main` |
+   | Automatic production deployments | Enabled |
+   | Framework preset | None |
+   | Root directory | Repository root (leave empty) |
+   | Build command | `node --test scripts/build-site.test.js && node scripts/build-site.js` |
+   | Build output directory | `_site` |
+   | Environment variable | `NODE_VERSION=22` |
+
+   The build needs no npm dependencies. `wrangler.jsonc` records the output
+   directory; the Git connection and build command still need this dashboard
+   setup. The GitHub Actions workflow only checks the build and no longer
+   publishes a second website.
+3. Deploy and verify the generated `pages.dev` site before changing live DNS.
+   Check images, navigation, and the Arena War registration dialog without
+   submitting test registrations to the production database.
+4. In the same Cloudflare account that owns the DNS zone, open the Pages
+   project's **Custom domains** and add `firedragondkp.asia`. The domain
+   already uses Cloudflare nameservers, but the zone must belong to this
+   account. If it belongs to the previous developer's account, first add the
+   zone to your own account, review/import its DNS records, and change the
+   nameservers at PikaMC to the new pair assigned by Cloudflare. Check DNSSEC
+   and remove an old DS record at the registrar before changing nameservers,
+   then enable DNSSEC again after activation. No registrar transfer is needed.
+   If the zone is already in your account, keep its nameservers unchanged.
+   Save the existing Vercel DNS records for rollback,
+   then replace only the conflicting website records as prompted by Pages.
+   Do not merely add a CNAME without associating the domain with the project.
+5. Wait for the custom domain and HTTPS certificate to become active, then
+   verify the site is served by Pages and matches the deployed Git commit.
+   Keep the old hosting available until this succeeds.
+
+### Serve only the canonical domain
+
+After the custom domain works:
+
+- Follow [Cloudflare's Bulk Redirect instructions](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
+  to redirect the actual `<project>.pages.dev` hostname to
+  `https://firedragondkp.asia` with status **301**, preserving the query string
+  and path suffix, enabling subpath matching and including subdomains. This
+  also redirects deployment-specific URLs instead of exposing a second site.
+- If `www.firedragondkp.asia` is used, configure its DNS/HTTPS and a redirect
+  to the apex using [Cloudflare's www redirect guide](https://developers.cloudflare.com/pages/how-to/www-redirect/).
+- In GitHub repository **Settings > Pages**, unpublish the existing GitHub
+  Pages site. Removing its deploy workflow alone does **not** remove the
+  already published `https://dukapai.github.io/firedragondkp/` site. Do not
+  re-enable branch-based Pages publishing. The old URL should stop serving
+  the website after unpublishing.
+- Disconnect the old Vercel Git integration/project after successful cutover
+  so pushes cannot keep publishing a separate copy there. This may require
+  the owner of the previous hosting account.
+
+For subsequent updates, push to `main` and check the Cloudflare deployment
+result and commit SHA. Local edits or a local commit without a push do not
+update production. A failed build must be fixed; it does not replace the last
+successful deployment.
+
+### Local build check
+
+```sh
+node --test scripts/build-site.test.js
+node scripts/build-site.js
+```
+
+Only `_site/` is published. It is rebuilt from an explicit set of browser
+assets; `.env`, Git metadata, Angular sources, tests, and build scripts are
+not published. Do not use the repository root as the upload directory.
+
+The build copies the existing public Supabase runtime configuration unchanged.
+If that configuration changes, regenerate it as described below and commit
+the generated browser file before pushing. No database migration is needed
+just to change the website host.
+
 ## Arena War registration (Supabase)
 
 The Season 3 registration form uses the existing `public.arena_teams` and
@@ -34,8 +128,8 @@ static-site deployment because a browser-based website needs the public anon
 key to call Supabase. It is not a secret; never use a `service_role` key in
 the frontend. `.env` remains ignored by Git.
 
-The deployment workflow copies browser scripts from `scripts/` and site
-stylesheets from `css/` to the Pages artifact. The separate Angular app keeps
+The static build copies browser scripts from `scripts/` and site
+stylesheets from `css/` to `_site/`. The separate Angular app keeps
 its component styles under `angular-app/src/`.
 The public anon key will be visible to visitors in browser requests, so
 protect data with Row Level Security and column grants.

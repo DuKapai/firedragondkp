@@ -1,0 +1,77 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { test } = require("node:test");
+
+function fixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "firedragondkp-build-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const files = {
+    "index.html": "<h1>Website</h1>",
+    "css/style.css": "body { color: red; }",
+    "media/HeadSkin/player.png": "image fixture",
+    "scripts/arenawar-runtime-config.js": "window.ARENA_SUPABASE_RUNTIME_CONFIG = {};",
+    "scripts/arenawar-config.js": "window.ARENA_SUPABASE_CONFIG = {};",
+    "scripts/arenawar.js": "console.log('arena');",
+    ".env": "PRIVATE_VALUE=not-for-publication",
+    "angular-app/src/main.ts": "not the production website",
+    "scripts/generate-arena-config.js": "not a browser script",
+  };
+  for (const [name, content] of Object.entries(files)) {
+    const destination = path.join(root, name);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.writeFileSync(destination, content);
+  }
+  fs.copyFileSync(
+    path.join(__dirname, "build-site.js"),
+    path.join(root, "scripts", "build-site.js"),
+  );
+  return { root, files };
+}
+
+function build(root) {
+  return spawnSync(process.execPath, [path.join(root, "scripts", "build-site.js")], {
+    cwd: os.tmpdir(),
+    encoding: "utf8",
+  });
+}
+
+test("publishes browser assets unchanged without publishing private or build files", (t) => {
+  const { root, files } = fixture(t);
+  const result = build(root);
+  assert.equal(result.status, 0, result.stderr);
+  const output = path.join(root, "_site");
+  for (const [name, content] of Object.entries(files)) {
+    if (name === "index.html" || name.startsWith("css/") ||
+        name.startsWith("media/") || name.startsWith("scripts/arenawar")) {
+      assert.equal(fs.readFileSync(path.join(output, name), "utf8"), content);
+    } else {
+      assert.equal(fs.existsSync(path.join(output, name)), false, name);
+    }
+  }
+  assert.equal(fs.existsSync(path.join(output, "scripts", "build-site.js")), false);
+});
+
+test("rebuilds updated source and removes files left over from an earlier build", (t) => {
+  const { root } = fixture(t);
+  assert.equal(build(root).status, 0);
+  fs.writeFileSync(path.join(root, "_site", "stale.txt"), "old deployment");
+  fs.writeFileSync(path.join(root, "index.html"), "<h1>Updated</h1>");
+  const result = build(root);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(fs.readFileSync(path.join(root, "_site", "index.html"), "utf8"), "<h1>Updated</h1>");
+  assert.equal(fs.existsSync(path.join(root, "_site", "stale.txt")), false);
+});
+
+test("fails explicitly when a required runtime asset is missing", (t) => {
+  const { root } = fixture(t);
+  fs.unlinkSync(path.join(root, "scripts", "arenawar-runtime-config.js"));
+  const result = build(root);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /ENOENT/);
+  assert.match(result.stderr, /arenawar-runtime-config\.js/);
+  assert.doesNotMatch(result.stdout, /Built static website/);
+  assert.equal(fs.existsSync(path.join(root, "_site")), false);
+});
