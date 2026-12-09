@@ -23,84 +23,89 @@ Test it out: https://fqqd.github.io/MCServer-Web-Template/index.html
 - Simple Configuration
 - Hover animations
 
-## Production hosting: Cloudflare Pages
+## Production hosting: GitHub Pages
 
 The canonical website is **https://firedragondkp.asia/**. The production source
 is the root `index.html`, `css/`, `media/`, and the three Arena War browser
 scripts, not `angular-app/`.
 
-The intended deployment flow is:
+The deployment flow is:
 
 ```text
-git push origin main -> Cloudflare Pages Git integration -> firedragondkp.asia
+git push origin main -> GitHub Actions -> GitHub Pages -> firedragondkp.asia
 ```
 
-### One-time project setup
+DNS stays in the existing PikaMC panel; no nameserver or registrar transfer
+is needed. Cloudflare Pages was evaluated, but its apex-domain setup requires
+the DNS zone in the same Cloudflare account as the Pages project. GitHub Pages
+works with the DNS-record access already available for this domain.
 
-1. In Cloudflare **Workers & Pages**, choose **Create application > From Git
-   repository > Continue with GitHub**. In **Create an app**, choose
-   **Continue to Pages** under "Need to use the legacy Pages workflow?",
-   then **Import an existing Git repository > Get started**. If the method
-   selection is collapsed, go back to **Select a method** to find the Pages
-   link. Use Git integration, not Direct Upload or a Workers deployment.
-2. Authorize the Cloudflare GitHub app for `DuKapai/firedragondkp` and use:
+### One-time domain setup
 
-   | Setting | Value |
-   | --- | --- |
-   | Project name | `firedragondkp` (or an available name; also update `wrangler.jsonc`) |
-   | Production branch | `main` |
-   | Automatic production deployments | Enabled |
-   | Framework preset | None |
-   | Root directory | Repository root (leave empty) |
-   | Build command | `node --test scripts/build-site.test.js && node scripts/build-site.js` |
-   | Build output directory | `_site` |
-   | Environment variable | `NODE_VERSION=22` |
+1. In GitHub **Profile settings > Pages**, verify `firedragondkp.asia` using
+   the DNS TXT record GitHub supplies. Keep this record after verification
+   to protect the domain against another GitHub account claiming it.
+2. In `DuKapai/firedragondkp` **Settings > Pages**, set **Source** to
+   **GitHub Actions**, not **Deploy from a branch**. The
+   `.github/workflows/deploy-pages.yml` workflow tests and builds `_site`
+   with Node.js 22, then publishes only that artifact. Pull requests run the
+   checks but cannot deploy. The build needs no npm dependencies.
+3. Set **Custom domain** to `firedragondkp.asia` and save it before pointing
+   DNS to GitHub. With the Actions publishing source, a repository `CNAME`
+   file is not required.
+4. In PikaMC **Ten mien cua ban > FiredragonDKP.asia > Nang cao**, replace
+   only the website records with the following DNS-only records:
 
-   The build needs no npm dependencies. `wrangler.jsonc` records the output
-   directory; the Git connection and build command still need this dashboard
-   setup. The GitHub Actions workflow only checks the build and no longer
-   publishes a second website.
-3. Deploy and verify the generated `pages.dev` site before changing live DNS.
-   Check images, navigation, and the Arena War registration dialog without
-   submitting test registrations to the production database.
-4. In the same Cloudflare account that owns the DNS zone, open the Pages
-   project's **Custom domains** and add `firedragondkp.asia`. The domain
-   already uses Cloudflare nameservers, but the zone must belong to this
-   account. If it belongs to the previous developer's account, first add the
-   zone to your own account, review/import its DNS records, and change the
-   nameservers at PikaMC to the new pair assigned by Cloudflare. Check DNSSEC
-   and remove an old DS record at the registrar before changing nameservers,
-   then enable DNSSEC again after activation. No registrar transfer is needed.
-   If the zone is already in your account, keep its nameservers unchanged.
-   Save the existing Vercel DNS records for rollback,
-   then replace only the conflicting website records as prompted by Pages.
-   Do not merely add a CNAME without associating the domain with the project.
-5. Wait for the custom domain and HTTPS certificate to become active, then
-   verify the site is served by Pages and matches the deployed Git commit.
-   Keep the old hosting available until this succeeds.
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `dukapai.github.io` |
 
-### Serve only the canonical domain
+   The previous apex and `www` CNAME target was
+   `e0984be80ea5ba5b.vercel-dns-017.com`. Keep that value for rollback until
+   HTTPS and the published source have been verified. The old apex CNAME
+   must not coexist with the new apex A records.
 
-After the custom domain works:
+   **Preserve the Minecraft records and hosting attachments:**
 
-- Follow [Cloudflare's Bulk Redirect instructions](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
-  to redirect the actual `<project>.pages.dev` hostname to
-  `https://firedragondkp.asia` with status **301**, preserving the query string
-  and path suffix, enabling subpath matching and including subdomains. This
-  also redirects deployment-specific URLs instead of exposing a second site.
-- If `www.firedragondkp.asia` is used, configure its DNS/HTTPS and a redirect
-  to the apex using [Cloudflare's www redirect guide](https://developers.cloudflare.com/pages/how-to/www-redirect/).
-- In GitHub repository **Settings > Pages**, unpublish the existing GitHub
-  Pages site. Removing its deploy workflow alone does **not** remove the
-  already published `https://dukapai.github.io/firedragondkp/` site. Do not
-  re-enable branch-based Pages publishing. The old URL should stop serving
-  the website after unpublishing.
-- Disconnect the old Vercel Git integration/project after successful cutover
-  so pushes cannot keep publishing a separate copy there. This may require
-  the owner of the previous hosting account.
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | CNAME | `blood` | `photon.pikamc.vn` (DNS only) |
+   | SRV | `_minecraft._tcp.blood` | `0 0 25566 photon.pikamc.vn` |
+   | SRV | `_minecraft._tcp` | `10 5 27501 hyper.pikamc.vn` |
 
-For subsequent updates, push to `main` and check the Cloudflare deployment
-result and commit SHA. Local edits or a local commit without a push do not
+5. Wait for GitHub's DNS check and HTTPS certificate, then enable
+   **Enforce HTTPS**. Verify the apex site, `www` redirect, images,
+   navigation, and Arena War dialog without submitting test registrations
+   to the production database. DNS propagation and certificate issuance
+   can take up to 24 hours; keep the old hosting available during cutover.
+
+See GitHub's [custom domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+and [domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)
+documentation for the current provider instructions.
+
+### Keep one public website
+
+- GitHub Pages must stay published: it now hosts the canonical domain.
+  Verify that `https://dukapai.github.io/firedragondkp/` and
+  `https://www.firedragondkp.asia/` redirect to `https://firedragondkp.asia/`
+  instead of serving separate copies.
+- The earlier `firedragondkp.pages.dev` project is not the production host.
+  After verifying the canonical site, redirect its production and preview
+  URLs to the canonical domain using
+  [Cloudflare Bulk Redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/),
+  preserving paths and query strings, and disable its automatic production
+  builds. `wrangler.jsonc` only describes that earlier Cloudflare project.
+- After cutover, the website DNS no longer points to Vercel. Removing the
+  old Vercel project or its Git integration requires access to its owner's
+  account and is separate from changing these DNS records.
+
+For subsequent updates, push to `main` and check the **Deploy static site to
+GitHub Pages** workflow result and commit SHA. Local edits or a local commit
+without a push do not
 update production. A failed build must be fixed; it does not replace the last
 successful deployment.
 
