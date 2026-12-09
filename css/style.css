@@ -11,6 +11,18 @@
   color-scheme: dark;
 }
 
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* ==================== ANIMATIONS ====================  */
 @keyframes fadeInUp {
   from {
@@ -2544,7 +2556,7 @@ body {
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  padding: 3rem clamp(0.5rem, 2vw, 1rem);
+  padding: 6rem clamp(0.5rem, 2vw, 1rem) 3rem;
   position: relative;
   z-index: 1;
   box-sizing: border-box;
