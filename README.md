@@ -93,15 +93,13 @@ documentation for the current provider instructions.
 ### Keep one public website
 
 - GitHub Pages must stay published: it now hosts the canonical domain.
-  Verify that `https://dukapai.github.io/firedragondkp/` and
-  `https://www.firedragondkp.asia/` redirect to `https://firedragondkp.asia/`
-  instead of serving separate copies.
+  `https://dukapai.github.io/firedragondkp/` and
+  `https://www.firedragondkp.asia/` redirect to `https://firedragondkp.asia/`.
 - The earlier `firedragondkp.pages.dev` project is not the production host.
-  After verifying the canonical site, redirect its production and preview
-  URLs to the canonical domain using
-  [Cloudflare Bulk Redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/),
-  preserving paths and query strings, and disable its automatic production
-  builds. `wrangler.jsonc` only describes that earlier Cloudflare project.
+  Cloudflare Bulk Redirects now sends its production and preview URLs to the
+  canonical domain, preserving paths and query strings. Automatic production
+  and preview branch deployments are disabled for that project.
+  `wrangler.jsonc` only describes that earlier Cloudflare project.
 - After cutover, the website DNS no longer points to Vercel. Removing the
   old Vercel project or its Git integration requires access to its owner's
   account and is separate from changing these DNS records.
