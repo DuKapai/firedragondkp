@@ -2551,6 +2551,85 @@ body {
   overflow-x: hidden;
 }
 
+.community_group_feature {
+  display: flex;
+  width: min(100%, 70rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgba(65, 224, 122, 0.38);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(40, 188, 100, 0.2), transparent 42%),
+    linear-gradient(120deg, #202a27, #121b18 72%);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  text-align: left;
+}
+
+.community_group_feature_copy {
+  max-width: 42rem;
+}
+
+.community_group_feature_eyebrow {
+  margin: 0 0 0.55rem;
+  color: #71e39b;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.community_group_feature h2 {
+  margin: 0;
+  color: #f5fff8;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.community_group_feature_description {
+  margin: 0.75rem 0 0;
+  color: rgba(235, 246, 239, 0.78);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.community_group_feature_link {
+  display: inline-flex;
+  min-height: 3rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid rgba(123, 239, 161, 0.8);
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #7be99f, #41c974);
+  box-shadow: 0 0.5rem 1.5rem rgba(46, 201, 108, 0.2);
+  color: #082313;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.community_group_feature_link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.75rem 1.8rem rgba(46, 201, 108, 0.3);
+  filter: brightness(1.04);
+}
+
+.community_group_feature_link:focus-visible {
+  outline: 3px solid #e7ffef;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .community_group_feature {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .main5_admin_div {
   display: flex;
   flex-direction: column;
