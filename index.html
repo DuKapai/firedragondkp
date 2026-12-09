@@ -23,7 +23,7 @@
     <title>Drikapex | Cộng đồng Minecraft &amp; Cơ hội phát triển</title>
     <link rel="canonical" href="https://firedragondkp.asia/" />
     <link rel="icon" type="image/png" href="media/TeamFiredragon.jpg" />
-    <link rel="stylesheet" href="css/style.css?v=20261209-2344" />
+    <link rel="stylesheet" href="css/style.css?v=20261209-2350-contact" />
     <link rel="stylesheet" href="css/arenawar-styles.css" />
     <link
       href="https://fonts.bunny.net/css?family=Space+Grotesk:wght@500;700;800&display=swap"
@@ -620,8 +620,14 @@
         </div>
       </div>
 
-      <!-- LEADERSHIP Section with Cards -->
-      <div class="main5">
+      <!-- CONTACT & JOIN Section -->
+      <section class="main5" aria-labelledby="contactSectionTitle">
+        <header class="contact_page_intro">
+          <p class="contact_section_eyebrow" data-i18n="contact_intro_eyebrow">DRIKAPEX / KẾT NỐI</p>
+          <h1 id="contactSectionTitle" data-i18n="contact_intro_title">Kết nối cùng Drikapex</h1>
+          <p data-i18n="contact_intro_desc">Gặp gỡ cộng đồng, tìm hiểu đội ngũ và lưu thông tin để sẵn sàng tham gia máy chủ.</p>
+        </header>
+
         <section class="community_group_feature" aria-labelledby="communityGroupTitle">
           <div class="community_group_feature_copy">
             <p class="community_group_feature_eyebrow" data-i18n="community_group_eyebrow">CÙNG KẾT NỐI</p>
@@ -638,6 +644,13 @@
             data-i18n="community_group_cta"
           >Tham gia nhóm Facebook <span aria-hidden="true">↗</span></a>
         </section>
+
+        <section class="contact_team_section" aria-labelledby="adminTeamTitle">
+          <header class="contact_team_heading">
+            <p class="contact_section_eyebrow" data-i18n="contact_team_eyebrow">NHỮNG NGƯỜI ĐỨNG SAU DRIKAPEX</p>
+            <h2 id="adminTeamTitle" data-i18n="admin_team_title">Đội ngũ Drikapex</h2>
+            <p data-i18n="contact_team_desc">Tìm đúng người phụ trách để trao đổi về cộng đồng, kỹ thuật hoặc hợp tác.</p>
+          </header>
 
         <div class="main5_admin_div">
           <div class="main5_admins_div main5_admins_dev_type1" data-open-contact-card role="button" tabindex="0" aria-haspopup="dialog" aria-controls="dipaxContactCard">
@@ -656,8 +669,6 @@
             </div>
           </div>
         </div>
-
-        <a class="headline" data-i18n="admin_team_title">Administration Team</a>
 
         <div class="main5_supporter_div">
           <a
@@ -753,42 +764,80 @@
               </div>
           </a>
         </div>
-      </div>
+        </section>
+      </section>
       <div id="join"></div>
 
-      <!-- HOW TO JOIN Section with Animated Boxes -->
-      <div class="main3">
-        <a class="headline fade-in-up" data-i18n="howtojoin_title">How to join</a>
-        <p class="join_status" data-i18n="join_status">Địa chỉ kết nối và hướng dẫn sẽ được công bố tại đây khi máy chủ mở.</p>
+      <!-- HOW TO JOIN Section -->
+      <section class="main3" aria-labelledby="joinSectionTitle">
+        <header class="join_section_header">
+          <p class="contact_section_eyebrow" data-i18n="join_section_eyebrow">SẴN SÀNG VÀO MÁY CHỦ</p>
+          <h2 class="join_section_title" id="joinSectionTitle" data-i18n="howtojoin_title">Cách tham gia</h2>
+          <p class="join_status" data-i18n="join_status">Lưu địa chỉ máy chủ để sẵn sàng tham gia. Hướng dẫn chi tiết sẽ được cập nhật khi máy chủ mở.</p>
+        </header>
         <div class="main3_join_div_div">
-            <div class="main3_join_div" style="animation-delay: 0.1s">
-            <a class="main3_join_title" data-i18n="java_title">Java</a>
+          <article class="main3_join_div" style="--join-card-delay: 100ms">
+            <header class="join_card_header">
+              <span class="join_platform_icon join_platform_icon_java" aria-hidden="true">J</span>
+              <div class="join_platform_title">
+                <span class="join_card_kicker" data-i18n="join_java_edition">MÁY TÍNH • JAVA EDITION</span>
+                <h3 class="main3_join_title" data-i18n="java_title">Java</h3>
+              </div>
+              <span class="join_platform_badge" aria-hidden="true">JAVA</span>
+            </header>
             <div class="main3_join_content_div">
               <div class="main3_join_row">
-                <span class="main3_join_label" data-i18n="join_ip">IP:</span>
-                <span class="main3_join_value">comingsoon.asia</span>
+                <div class="join_value_group">
+                  <span class="main3_join_label" data-i18n="join_ip">IP máy chủ</span>
+                  <strong class="main3_join_value">comingsoon.asia</strong>
+                </div>
+                <button class="join_copy_button" type="button" data-copy-text="comingsoon.asia" data-i18n-aria-label="join_copy_address" aria-label="Sao chép địa chỉ máy chủ">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <rect x="8" y="8" width="12" height="12" rx="2" />
+                    <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+                  </svg>
+                  <span data-i18n="join_copy_button">Sao chép IP</span>
+                </button>
               </div>
               <div class="main3_join_row">
-                <span class="main3_join_label" data-i18n="join_version">Version:</span>
-                <span class="main3_join_value">1.21.x - 26.3.x</span>
+                <span class="main3_join_label" data-i18n="join_version">Phiên bản</span>
+                <strong class="main3_join_value">1.21.x - 26.3.x</strong>
               </div>
+              <p class="join_copy_feedback" aria-live="polite" aria-atomic="true"></p>
             </div>
-          </div>
-          <div class="main3_join_div" style="animation-delay: 0.15s">
-            <a class="main3_join_title" data-i18n="bedrock_title">Bedrock</a>
+          </article>
+          <article class="main3_join_div" style="--join-card-delay: 180ms">
+            <header class="join_card_header">
+              <span class="join_platform_icon join_platform_icon_bedrock" aria-hidden="true">B</span>
+              <div class="join_platform_title">
+                <span class="join_card_kicker" data-i18n="join_bedrock_edition">ĐIỆN THOẠI &amp; CONSOLE</span>
+                <h3 class="main3_join_title" data-i18n="bedrock_title">Bedrock</h3>
+              </div>
+              <span class="join_platform_badge" aria-hidden="true">BEDROCK</span>
+            </header>
             <div class="main3_join_content_div">
               <div class="main3_join_row">
-                <span class="main3_join_label" data-i18n="join_ip">IP:</span>
-                <span class="main3_join_value">comingsoon.asia</span>
+                <div class="join_value_group">
+                  <span class="main3_join_label" data-i18n="join_ip">IP máy chủ</span>
+                  <strong class="main3_join_value">comingsoon.asia</strong>
+                </div>
+                <button class="join_copy_button" type="button" data-copy-text="comingsoon.asia" data-i18n-aria-label="join_copy_address" aria-label="Sao chép địa chỉ máy chủ">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <rect x="8" y="8" width="12" height="12" rx="2" />
+                    <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+                  </svg>
+                  <span data-i18n="join_copy_button">Sao chép IP</span>
+                </button>
               </div>
               <div class="main3_join_row">
-                <span class="main3_join_label" data-i18n="join_port">Port:</span>
-                <span class="main3_join_value">19132</span>
+                <span class="main3_join_label" data-i18n="join_port">Cổng</span>
+                <strong class="main3_join_value">19132</strong>
               </div>
+              <p class="join_copy_feedback" aria-live="polite" aria-atomic="true"></p>
             </div>
-          </div>
+          </article>
         </div>
-      </div>
+      </section>
     </div>
     <footer class="copyright_div">
       <a href="https://github.com/FQQD/MCServer-Web-Template" class="copyright" target="_blank" rel="noopener noreferrer" data-i18n="footer_credit"
@@ -1203,6 +1252,11 @@
           nav_community_join: 'Liên hệ &amp; tham gia',
           nav_server: 'Máy chủ',
           nav_contact: 'Liên hệ',
+          contact_intro_eyebrow: 'DRIKAPEX / KẾT NỐI',
+          contact_intro_title: 'Kết nối cùng Drikapex',
+          contact_intro_desc: 'Gặp gỡ cộng đồng, tìm hiểu đội ngũ và lưu thông tin để sẵn sàng tham gia máy chủ.',
+          contact_team_eyebrow: 'NHỮNG NGƯỜI ĐỨNG SAU DRIKAPEX',
+          contact_team_desc: 'Tìm đúng người phụ trách để trao đổi về cộng đồng, kỹ thuật hoặc hợp tác.',
           community_group_eyebrow: 'CÙNG KẾT NỐI',
           community_group_title: 'Nhóm cộng đồng Drikapex',
           community_group_desc: 'Gặp gỡ người chơi, chia sẻ trải nghiệm và cập nhật hoạt động mới nhất của cộng đồng.',
@@ -1252,10 +1306,17 @@
           start_leaderboard_title: 'Bảng thành tích',
           start_leaderboard_label: 'CẠNH TRANH',
           start_leaderboard_desc: 'Theo dõi thứ hạng và đặt mục tiêu cho những thành tích tiếp theo.',
-          join_status: 'Địa chỉ kết nối và hướng dẫn sẽ được công bố tại đây khi máy chủ mở.',
+          join_section_eyebrow: 'SẴN SÀNG VÀO MÁY CHỦ',
+          join_status: 'Lưu địa chỉ máy chủ để sẵn sàng tham gia. Hướng dẫn chi tiết sẽ được cập nhật khi máy chủ mở.',
+          join_java_edition: 'MÁY TÍNH • JAVA EDITION',
+          join_bedrock_edition: 'ĐIỆN THOẠI &amp; CONSOLE',
+          join_copy_address: 'Sao chép địa chỉ máy chủ',
+          join_copy_button: 'Sao chép IP',
+          join_copy_success: 'Đã sao chép địa chỉ máy chủ.',
+          join_copy_error: 'Không sao chép được. Hãy sao chép địa chỉ thủ công.',
           copy_instruction: 'Nhấn để sao chép',
           copy_success: 'Đã sao chép!',
-          admin_team_title: 'Đội Quản Lý',
+          admin_team_title: 'Đội ngũ Drikapex',
           contact_card_eyebrow: 'DANH THIẾP LIÊN HỆ',
           contact_card_scan: 'Quét mã bằng Zalo để liên hệ công việc',
           contact_card_close: 'Đóng',
@@ -1348,9 +1409,9 @@
           howtojoin_title: 'Cách tham gia',
           java_title: 'Java',
           bedrock_title: 'Bedrock',
-          join_ip: 'IP:',
-          join_version: 'Phiên bản:',
-          join_port: 'Cổng:',
+          join_ip: 'ĐỊA CHỈ IP',
+          join_version: 'PHIÊN BẢN',
+          join_port: 'CỔNG',
           footer_credit: 'Được tạo bởi FQQD 2023 - Chỉnh sửa và triển khai bởi Ban Công Nghệ Kỹ Thuật của Drikapex 2026',
           match_loser: 'Thua',
           match_winner: 'Chiến Thắng'
@@ -1378,6 +1439,11 @@
           nav_community_join: 'Contact &amp; Join',
           nav_server: 'Server',
           nav_contact: 'Contact',
+          contact_intro_eyebrow: 'DRIKAPEX / CONNECT',
+          contact_intro_title: 'Connect with Drikapex',
+          contact_intro_desc: 'Meet the community, get to know the team, and save the details you need to join the server.',
+          contact_team_eyebrow: 'THE PEOPLE BEHIND DRIKAPEX',
+          contact_team_desc: 'Find the right person for community, technical, or partnership questions.',
           community_group_eyebrow: 'CONNECT WITH THE COMMUNITY',
           community_group_title: 'Drikapex Community Group',
           community_group_desc: 'Meet other players, share experiences, and keep up with the latest community activities.',
@@ -1427,10 +1493,17 @@
           start_leaderboard_title: 'Leaderboard',
           start_leaderboard_label: 'COMPETE',
           start_leaderboard_desc: 'Track your rank and set goals for your next achievements.',
-          join_status: 'The server address and instructions will be published here when the server opens.',
+          join_section_eyebrow: 'GET READY TO JOIN',
+          join_status: 'Save the server address so you are ready to join. Detailed instructions will be added when the server opens.',
+          join_java_edition: 'COMPUTER • JAVA EDITION',
+          join_bedrock_edition: 'MOBILE &amp; CONSOLE',
+          join_copy_address: 'Copy server address',
+          join_copy_button: 'Copy IP',
+          join_copy_success: 'Server address copied.',
+          join_copy_error: 'Could not copy. Please copy the address manually.',
           copy_instruction: 'Click to copy',
           copy_success: 'Copied!',
-          admin_team_title: 'Administration Team',
+          admin_team_title: 'The Drikapex Team',
           contact_card_eyebrow: 'CONTACT CARD',
           contact_card_scan: 'Scan with Zalo to get in touch for work',
           contact_card_close: 'Close',
@@ -1523,9 +1596,9 @@
           howtojoin_title: 'How to join',
           java_title: 'Java',
           bedrock_title: 'Bedrock',
-          join_ip: 'IP:',
-          join_version: 'Version:',
-          join_port: 'Port:',
+          join_ip: 'SERVER IP',
+          join_version: 'VERSION',
+          join_port: 'PORT',
           footer_credit: 'Made by FQQD 2023 - Edited & deployed by Technical of Drikapex 2026',
           match_loser: 'Lost',
           match_winner: 'Victory'
@@ -1535,6 +1608,60 @@
       window.ARENA_I18N = i18nData;
 
       let currentLanguage = localStorage.getItem('language') || 'vi';
+
+      async function copyJoinAddress(button) {
+        const address = button.dataset.copyText;
+        const feedback = button.closest('.main3_join_div')?.querySelector('.join_copy_feedback');
+
+        if (!address || !feedback) {
+          console.error('Unable to copy the server address: required button data is missing.');
+          return;
+        }
+
+        button.disabled = true;
+        button.classList.add('is-copying');
+        feedback.classList.remove('is-success', 'is-error');
+        feedback.textContent = '';
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(address);
+          } else {
+            const input = document.createElement('textarea');
+            input.value = address;
+            input.setAttribute('readonly', '');
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+
+            let copied;
+            try {
+              copied = document.execCommand('copy');
+            } finally {
+              input.remove();
+            }
+
+            if (!copied) throw new Error('The browser did not copy the address.');
+          }
+
+          feedback.textContent = i18nData[currentLanguage].join_copy_success;
+          feedback.classList.add('is-success');
+          button.classList.add('is-copied');
+          window.setTimeout(() => button.classList.remove('is-copied'), 1800);
+        } catch (error) {
+          feedback.textContent = i18nData[currentLanguage].join_copy_error;
+          feedback.classList.add('is-error');
+          console.error('Unable to copy the server address:', error);
+        } finally {
+          button.disabled = false;
+          button.classList.remove('is-copying');
+        }
+      }
+
+      document.querySelectorAll('.join_copy_button').forEach((button) => {
+        button.addEventListener('click', () => copyJoinAddress(button));
+      });
 
       function updateLanguage(lang) {
         if (!i18nData[lang]) return;
