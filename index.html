@@ -46,13 +46,6 @@
           src="media/TeamFiredragon-logo.png"
           alt="logo"
       /></a>
-      <a
-        href="https://www.facebook.com/groups/1008294419676891"
-        class="desktop_navbar_link nav-link-enhanced"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-i18n="nav_fanpage">Nhóm cộng đồng</a
-      >
       <a href="#" class="desktop_navbar_link nav-link-enhanced page-nav-item active" data-page-index="0" data-i18n="nav_overview">Tổng quan</a>
       <a href="#" class="desktop_navbar_link nav-link-enhanced page-nav-item" data-page-index="1" data-i18n="nav_bloodmoon">Bloodmoon</a>
       <a href="#" class="desktop_navbar_link nav-link-enhanced page-nav-item" data-page-index="2" data-i18n="nav_arena_war">Arena war</a>
@@ -126,17 +119,6 @@
             <span class="nav-indicator"></span>
           </a>
 
-          <a
-            class="sidebar-nav-item"
-            onclick="mobile_navbar_link_hider()"
-            href="https://www.facebook.com/groups/1008294419676891"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-section="fanpage"
-          >
-            <span class="nav-label" data-i18n="nav_fanpage">Group Fanpage</span>
-            <span class="nav-indicator"></span>
-          </a>
         </nav>
 
       </div>
@@ -788,6 +770,27 @@
               </div>
             </div>
           </div>
+          <div class="main3_join_div" style="animation-delay: 0.2s">
+            <a
+              class="main3_join_title"
+              href="https://www.facebook.com/groups/1008294419676891"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="community_group_title"
+            >Nhóm cộng đồng</a>
+            <div class="main3_join_content_div">
+              <div class="main3_join_row">
+                <span class="main3_join_label" data-i18n="community_group_label">Facebook:</span>
+                <a
+                  class="main3_join_value"
+                  href="https://www.facebook.com/groups/1008294419676891"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="community_group_action"
+                >Mở nhóm</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1202,9 +1205,11 @@
           nav_bloodmoon: 'Bloodmoon',
           nav_arena_war: 'Arena Wars',
           nav_community_join: 'Liên hệ &amp; tham gia',
-          nav_fanpage: 'Nhóm cộng đồng',
           nav_server: 'Máy chủ',
           nav_contact: 'Liên hệ',
+          community_group_title: 'Nhóm cộng đồng',
+          community_group_label: 'Facebook:',
+          community_group_action: 'Mở nhóm',
           /* UNUSED: No element currently uses data-i18n="features_title".
           features_title: 'Điều chúng tôi có',
           */
@@ -1374,9 +1379,11 @@
           nav_bloodmoon: 'Bloodmoon',
           nav_arena_war: 'Arena Wars',
           nav_community_join: 'Contact &amp; Join',
-          nav_fanpage: 'Group Fanpage',
           nav_server: 'Server',
           nav_contact: 'Contact',
+          community_group_title: 'Community group',
+          community_group_label: 'Facebook:',
+          community_group_action: 'Open group',
           /* UNUSED: No element currently uses data-i18n="features_title".
           features_title: 'What we have',
           */
@@ -1653,8 +1660,8 @@
       // Start countdown when page loads
       updateCountdown();
     </script>
-    <script src="scripts/arenawar-runtime-config.js?v=20261209-2320"></script>
-    <script src="scripts/arenawar-config.js?v=20261209-2320"></script>
-    <script src="scripts/arenawar.js?v=20261209-2320"></script>
+    <script src="scripts/arenawar-runtime-config.js?v=20261209-2335"></script>
+    <script src="scripts/arenawar-config.js?v=20261209-2335"></script>
+    <script src="scripts/arenawar.js?v=20261209-2335"></script>
   </body>
 </html>
