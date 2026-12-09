@@ -58,16 +58,19 @@ works with the DNS-record access already available for this domain.
 
    | Type | Name | Value |
    | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
+   | CNAME | `@` | `dukapai.github.io` |
    | CNAME | `www` | `dukapai.github.io` |
+
+   PikaMC's existing Cloudflare DNS uses
+   [CNAME flattening at the apex](https://developers.cloudflare.com/dns/cname-flattening/).
+   Its apex CNAME therefore resolves to GitHub Pages A/AAAA addresses, like
+   an ALIAS record. Edit the existing CNAME targets in place; do not add
+   conflicting apex A records or include `/firedragondkp` in either target.
+   Keep Cloudflare proxying disabled so GitHub can validate DNS and HTTPS.
 
    The previous apex and `www` CNAME target was
    `e0984be80ea5ba5b.vercel-dns-017.com`. Keep that value for rollback until
-   HTTPS and the published source have been verified. The old apex CNAME
-   must not coexist with the new apex A records.
+   HTTPS and the published source have been verified.
 
    **Preserve the Minecraft records and hosting attachments:**
 
@@ -105,9 +108,8 @@ documentation for the current provider instructions.
 
 For subsequent updates, push to `main` and check the **Deploy static site to
 GitHub Pages** workflow result and commit SHA. Local edits or a local commit
-without a push do not
-update production. A failed build must be fixed; it does not replace the last
-successful deployment.
+without a push do not update production. A failed build must be fixed; it
+does not replace the last successful deployment.
 
 ### Local build check
 
