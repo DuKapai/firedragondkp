@@ -5352,23 +5352,17 @@ iframe {
 }
 
 .join_platform_icon {
-  display: grid;
-  flex: 0 0 3.15rem;
-  width: 3.15rem;
-  height: 3.15rem;
-  place-items: center;
-  border: 1px solid rgba(150, 233, 182, 0.22);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(83, 190, 129, 0.2), rgba(51, 101, 79, 0.14));
-  color: #a5edbd;
-  font-size: 1.35rem;
-  font-weight: 800;
+  display: block;
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.95rem;
+  object-fit: cover;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.22);
 }
 
 .join_platform_icon_bedrock {
-  color: #a7d8f3;
-  border-color: rgba(135, 201, 237, 0.22);
-  background: linear-gradient(145deg, rgba(90, 158, 194, 0.2), rgba(46, 83, 104, 0.14));
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.22), 0 0 1rem rgba(108, 183, 221, 0.12);
 }
 
 .join_platform_title {
