@@ -37,9 +37,12 @@ git push origin main -> Cloudflare Pages Git integration -> firedragondkp.asia
 
 ### One-time project setup
 
-1. In Cloudflare **Workers & Pages**, choose **Create application**, then
-   **Continue to Pages** and **Import an existing Git repository**. Use Git
-   integration, not Direct Upload.
+1. In Cloudflare **Workers & Pages**, choose **Create application > From Git
+   repository > Continue with GitHub**. In **Create an app**, choose
+   **Continue to Pages** under "Need to use the legacy Pages workflow?",
+   then **Import an existing Git repository > Get started**. If the method
+   selection is collapsed, go back to **Select a method** to find the Pages
+   link. Use Git integration, not Direct Upload or a Workers deployment.
 2. Authorize the Cloudflare GitHub app for `DuKapai/firedragondkp` and use:
 
    | Setting | Value |
