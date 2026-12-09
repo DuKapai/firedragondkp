@@ -10,6 +10,7 @@ const sources = [
   "scripts/arenawar-runtime-config.js",
   "scripts/arenawar-config.js",
   "scripts/arenawar.js",
+  "scripts/arenawar-roster-snapshot.json",
 ];
 
 for (const source of sources) {

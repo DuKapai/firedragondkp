@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-09T16:04:00Z",
+  "teams": [
+    {
+      "team_code": "ORANGE",
+      "team_name": "ORANGE TEAM",
+      "members": []
+    },
+    {
+      "team_code": "YELLOW",
+      "team_name": "YELLOW TEAM",
+      "members": []
+    },
+    {
+      "team_code": "GREEN",
+      "team_name": "GREEN TEAM",
+      "members": [
+        "DeathShadowMC",
+        "kindgreen",
+        "kachi11209",
+        "ThienNe1234"
+      ]
+    },
+    {
+      "team_code": "BLUE",
+      "team_name": "BLUE TEAM",
+      "members": []
+    }
+  ]
+}

@@ -136,6 +136,12 @@ static-site deployment because a browser-based website needs the public anon
 key to call Supabase. It is not a secret; never use a `service_role` key in
 the frontend. `.env` remains ignored by Git.
 
+The site also publishes `scripts/arenawar-roster-snapshot.json` as a read-only
+fallback. It contains only approved Minecraft usernames and team codes. If the
+Supabase API is unavailable, the page displays this dated snapshot and keeps
+registration disabled until the live API is reachable. Refresh the snapshot
+after approving registrations so the fallback stays current.
+
 The static build copies browser scripts from `scripts/` and site
 stylesheets from `css/` to `_site/`. The separate Angular app keeps
 its component styles under `angular-app/src/`.

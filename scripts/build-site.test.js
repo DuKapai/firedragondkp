@@ -15,6 +15,7 @@ function fixture(t) {
     "scripts/arenawar-runtime-config.js": "window.ARENA_SUPABASE_RUNTIME_CONFIG = {};",
     "scripts/arenawar-config.js": "window.ARENA_SUPABASE_CONFIG = {};",
     "scripts/arenawar.js": "console.log('arena');",
+    "scripts/arenawar-roster-snapshot.json": "{\"teams\":[]}",
     ".env": "PRIVATE_VALUE=not-for-publication",
     "angular-app/src/main.ts": "not the production website",
     "scripts/generate-arena-config.js": "not a browser script",
@@ -74,4 +75,16 @@ test("fails explicitly when a required runtime asset is missing", (t) => {
   assert.match(result.stderr, /arenawar-runtime-config\.js/);
   assert.doesNotMatch(result.stdout, /Built static website/);
   assert.equal(fs.existsSync(path.join(root, "_site")), false);
+});
+
+test("public roster snapshot contains only member display fields", () => {
+  const snapshot = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "arenawar-roster-snapshot.json"), "utf8"),
+  );
+  assert.deepEqual(Object.keys(snapshot).sort(), ["teams", "updatedAt"]);
+  assert.ok(snapshot.teams.length > 0);
+  for (const team of snapshot.teams) {
+    assert.deepEqual(Object.keys(team).sort(), ["members", "team_code", "team_name"]);
+    assert.ok(team.members.every((member) => typeof member === "string"));
+  }
 });

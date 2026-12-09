@@ -16,6 +16,7 @@
   let connectionState = 'arena_loading';
   let feedbackState = null;
   let selectedTeamId = null;
+  let rosterSnapshotDate = '';
   let approvedTeamByUsername = new Map();
   let registrationLookupAvailable = null;
 
@@ -80,7 +81,10 @@
   }
 
   function renderLocalizedState() {
-    connectionStatus.textContent = text(connectionState);
+    const connectionMessage = text(connectionState);
+    connectionStatus.textContent = connectionState === 'arena_roster_snapshot'
+      ? connectionMessage.replace('{date}', rosterSnapshotDate)
+      : connectionMessage;
     registrationDialog
       .querySelector('[data-close-arena-registration]')
       .setAttribute('aria-label', text('arena_close'));
@@ -215,6 +219,13 @@
     });
   }
 
+  function displayMembersByTeam(membersByCode) {
+    teamMemberElements.forEach((element) => {
+      const members = membersByCode.get(element.dataset.teamCode) || [];
+      element.textContent = members.length ? members.join(', ') : text('arena_no_members');
+    });
+  }
+
   function displayApprovedMembers(teams, registrations) {
     const teamsById = new Map(teams.map((team) => [String(team.id), team.team_code]));
     const teamNamesById = new Map(teams.map((team) => [String(team.id), team.team_name]));
@@ -234,10 +245,7 @@
       }
     });
 
-    teamMemberElements.forEach((element) => {
-      const members = membersByCode.get(element.dataset.teamCode) || [];
-      element.textContent = members.length ? members.join(', ') : text('arena_no_members');
-    });
+    displayMembersByTeam(membersByCode);
   }
 
   async function loadArenaData() {
@@ -253,6 +261,42 @@
 
     setTeams(teams);
     displayApprovedMembers(teams, approvedRegistrations);
+  }
+
+  async function loadRosterSnapshot() {
+    const url = new URL('scripts/arenawar-roster-snapshot.json', document.baseURI);
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`Arena War roster snapshot request failed (${response.status}).`);
+    }
+
+    const snapshot = await response.json();
+    if (!snapshot || typeof snapshot.updatedAt !== 'string' || !Array.isArray(snapshot.teams)) {
+      throw new Error('Arena War roster snapshot has an invalid format.');
+    }
+
+    const updatedAt = new Date(snapshot.updatedAt);
+    if (Number.isNaN(updatedAt.getTime())) {
+      throw new Error('Arena War roster snapshot has an invalid update date.');
+    }
+
+    const membersByCode = new Map();
+    snapshot.teams.forEach((team) => {
+      if (
+        !team ||
+        typeof team.team_code !== 'string' ||
+        !Array.isArray(team.members) ||
+        !team.members.every((member) => typeof member === 'string')
+      ) {
+        throw new Error('Arena War roster snapshot contains an invalid team.');
+      }
+      membersByCode.set(team.team_code, team.members);
+    });
+
+    displayMembersByTeam(membersByCode);
+    rosterSnapshotDate = updatedAt.toLocaleDateString(
+      document.documentElement.lang === 'en' ? 'en-GB' : 'vi-VN',
+    );
   }
 
   teamRegisterButtons.forEach((button) => {
@@ -381,26 +425,45 @@
     try {
       await loadArenaData();
       connectionState = 'arena_connected';
-      renderLocalizedState();
     } catch (error) {
       console.error('Arena War data request failed:', error);
-      connectionState = 'arena_load_error';
-      renderLocalizedState();
+      try {
+        await loadRosterSnapshot();
+        connectionState = 'arena_roster_snapshot';
+      } catch (snapshotError) {
+        console.error('Arena War roster snapshot could not be loaded:', snapshotError);
+        connectionState = 'arena_load_error';
+      }
       teamRegisterButtons.forEach((button) => {
         button.disabled = true;
       });
     }
+    renderLocalizedState();
   }
 
-  if (!config.url || !config.anonKey) {
-    connectionState = 'arena_config_missing';
-    renderLocalizedState();
-    return;
+  async function initializeArenaData() {
+    try {
+      await loadRosterSnapshot();
+      connectionState = 'arena_roster_snapshot';
+      renderLocalizedState();
+    } catch (error) {
+      console.error('Arena War roster snapshot could not be loaded:', error);
+    }
+
+    if (!config.url || !config.anonKey) {
+      if (connectionState !== 'arena_roster_snapshot') {
+        connectionState = 'arena_config_missing';
+      }
+      renderLocalizedState();
+      return;
+    }
+
+    await refreshArenaData();
+    window.setInterval(() => {
+      if (!document.hidden) refreshArenaData();
+    }, refreshInterval);
   }
 
   renderLocalizedState();
-  refreshArenaData();
-  window.setInterval(() => {
-    if (!document.hidden) refreshArenaData();
-  }, refreshInterval);
+  initializeArenaData();
 })();
