@@ -5297,7 +5297,126 @@ iframe {
   overflow-wrap: anywhere;
 }
 
+.drikapex_site_card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(131, 224, 172, 0.23);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(86, 201, 135, 0.16), transparent 48%),
+    linear-gradient(110deg, rgba(28, 48, 38, 0.98), rgba(20, 29, 27, 0.98) 72%);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.drikapex_site_card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(131, 224, 172, 0.58);
+  box-shadow: 0 1.35rem 3rem rgba(0, 0, 0, 0.28);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(86, 201, 135, 0.23), transparent 52%),
+    linear-gradient(110deg, rgba(31, 57, 42, 0.98), rgba(20, 29, 27, 0.98) 72%);
+}
+
+.drikapex_site_icon,
+.drikapex_site_content,
+.drikapex_site_action {
+  position: relative;
+  z-index: 2;
+}
+
+.drikapex_site_icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid rgba(131, 224, 172, 0.36);
+  border-radius: 1rem;
+  background: rgba(87, 181, 122, 0.16);
+  color: #9ce8b6;
+}
+
+.drikapex_site_icon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.drikapex_site_content {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.drikapex_site_label {
+  color: #91dcb0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.drikapex_site_title {
+  color: #f0f8f2;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.drikapex_site_desc {
+  color: #aebbb5;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.drikapex_site_action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(156, 232, 182, 0.28);
+  border-radius: 0.8rem;
+  background: rgba(87, 181, 122, 0.14);
+  color: #9ce8b6;
+  font-size: 0.86rem;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: color 180ms ease, gap 180ms ease, background 180ms ease;
+}
+
+.drikapex_site_card:hover .drikapex_site_action {
+  gap: 0.7rem;
+  background: rgba(87, 181, 122, 0.24);
+  color: #c9f5d6;
+}
+
+.drikapex_site_action svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
 .main5_supporters_div:focus-visible,
+.drikapex_site_card:focus-visible,
 .community_group_feature_link:focus-visible,
 .join_copy_button:focus-visible {
   outline: 3px solid #a6f2c1;
@@ -5557,11 +5676,16 @@ iframe {
   animation-delay: 420ms;
 }
 
+.page-panel.is-active .drikapex_site_card {
+  animation: contactRise 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: 490ms;
+}
+
 .page-panel.is-active .join_section_header {
   animation-delay: 100ms;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .main5_supporter_div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -5653,6 +5777,22 @@ iframe {
     min-height: 6.5rem;
     gap: 0.85rem !important;
     padding: 0.8rem !important;
+  }
+
+  .drikapex_site_card {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1.1rem;
+  }
+
+  .drikapex_site_icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .drikapex_site_action {
+    grid-column: 2;
+    justify-self: start;
   }
 
   .main5_supporters_img {
