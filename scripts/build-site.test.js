@@ -43,6 +43,29 @@ function build(root) {
   });
 }
 
+test("founder portrait and local media references resolve to existing assets", () => {
+  const root = path.resolve(__dirname, "..");
+  const mediaRoot = path.join(root, "media");
+  const sourceFiles = ["index.html", "css/style.css", "css/arenawar-styles.css"];
+  const mediaReference = /(?:\.\.\/)?media\/[A-Za-z0-9._/-]+/g;
+  const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+
+  assert.match(index, /class="main5_admins_img" src="media\/community\/people\/Dung\.jpg"/);
+
+  for (const source of sourceFiles) {
+    const sourcePath = path.join(root, source);
+    const contents = fs.readFileSync(sourcePath, "utf8");
+    for (const match of contents.matchAll(mediaReference)) {
+      const assetPath = path.resolve(path.dirname(sourcePath), match[0]);
+      assert.ok(
+        assetPath.startsWith(`${mediaRoot}${path.sep}`),
+        `${source} references a path outside media/: ${match[0]}`,
+      );
+      assert.ok(fs.existsSync(assetPath), `${source} references a missing asset: ${match[0]}`);
+    }
+  }
+});
+
 test("publishes browser assets unchanged without publishing private or build files", (t) => {
   const { root, files } = fixture(t);
   const result = build(root);

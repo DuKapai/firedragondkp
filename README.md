@@ -141,6 +141,13 @@ If that configuration changes, regenerate it as described below and commit
 the generated browser file before pushing. No database migration is needed
 just to change the website host.
 
+### Media asset layout
+
+Keep browser assets grouped under `media/`: `branding/`, `arena-war/teams/`,
+`community/people/`, `community/contact/`, `features/`, and `ui/`. The static
+build publishes the tree unchanged; the build tests check that HTML and CSS
+media references resolve to existing files.
+
 ## Arena War registration (Supabase)
 
 The Season 3 registration form uses the existing `public.arena_teams` and
