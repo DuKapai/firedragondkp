@@ -4487,16 +4487,35 @@ iframe {
 }
 
 .desktop_navbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   flex-wrap: nowrap;
-  gap: clamp(0.2rem, 0.6vw, 0.75rem);
+  gap: clamp(0.35rem, 1.2vw, 1rem);
   min-height: 4rem;
-  padding-block: 0.45rem;
+  padding: 0.45rem clamp(1rem, 2.5vw, 2rem);
+}
+
+.navbar-logo-wrapper {
+  justify-self: start;
+}
+
+.desktop_navbar_links {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.15rem, 0.45vw, 0.6rem);
+}
+
+.language-switcher-desktop {
+  justify-self: end;
 }
 
 .navbar-logo-wrapper,
 .language-switcher-desktop,
 .nav-button-enhanced {
   flex: 0 0 auto;
+  min-width: 0;
 }
 
 .desktop_navbar_logo_img {
@@ -4521,20 +4540,18 @@ iframe {
   display: inline-block !important;
 }
 
-@media (max-width: 1350px) and (min-width: 901px) {
+@media (max-width: 1350px) and (min-width: 961px) {
   .desktop_navbar {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0.25rem;
-    padding-inline: 0.75rem;
-  }
-
-  .desktop_navbar > a[href*="facebook.com/groups"] {
-    display: none;
+    gap: 0.5rem;
+    padding-inline: 1rem;
   }
 
   .desktop_navbar_logo_img {
     width: 3rem;
+  }
+
+  .desktop_navbar_links {
+    gap: 0.15rem;
   }
 
   .nav-link-enhanced {
@@ -4545,12 +4562,6 @@ iframe {
   .language-switcher-desktop {
     flex: 0 0 auto;
     padding: 0.25rem;
-  }
-
-  .nav-button-enhanced {
-    flex: 0 0 auto;
-    margin-left: auto;
-    padding-inline: 0.7rem;
   }
 }
 
